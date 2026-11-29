@@ -2,7 +2,7 @@
   "organization": "ProjectNox-org",
   "founder": "Awerkori",
   "policy_license": "GNU AGPL-3.0",
-  "updated_at": "2026-11-17T21:42:00Z",
+  "updated_at": "2026-11-29T14:43:55Z",
   "repositories": [
     {
       "name": "project-nox-manga",
@@ -196,6 +196,66 @@
       "docs_url": "https://github.com/ProjectNox-org/.github/blob/main/CONTRIBUTING.md",
       "specific_action": null,
       "search_keywords": "organizacao identidade perfil contributing marca svg"
+    },
+    {
+      "name": "novel-extensoes",
+      "title": "novel-extensoes",
+      "category": "other",
+      "category_label": "Outros projetos",
+      "icon": "code",
+      "description": "Catálogo oficial e gratuito de plugins de novels do Project Nox para LNReader e aplicativos compatíveis.",
+      "meta": "CSS",
+      "license": "AGPL-3.0",
+      "license_status": "verified_agpl",
+      "default_branch": "repo",
+      "source_url": "https://github.com/ProjectNox-org/novel-extensoes",
+      "docs_url": "https://github.com/ProjectNox-org/novel-extensoes#readme",
+      "specific_action": {
+        "label": "Acessar serviço",
+        "url": "https://projectnox-org.github.io/",
+        "external": true
+      },
+      "search_keywords": "css"
+    },
+    {
+      "name": "novel-fonte-extensoes",
+      "title": "novel-fonte-extensoes",
+      "category": "other",
+      "category_label": "Outros projetos",
+      "icon": "code",
+      "description": "Código-fonte em TypeScript, plugins e automações de compilação de novels do Project Nox para LNReader e aplicativos compatíveis.",
+      "meta": "TypeScript",
+      "license": "AGPL-3.0",
+      "license_status": "verified_agpl",
+      "default_branch": "main",
+      "source_url": "https://github.com/ProjectNox-org/novel-fonte-extensoes",
+      "docs_url": "https://github.com/ProjectNox-org/novel-fonte-extensoes#readme",
+      "specific_action": {
+        "label": "Acessar serviço",
+        "url": "https://github.com/ProjectNox-org/novel-extensoes",
+        "external": true
+      },
+      "search_keywords": "typescript"
+    },
+    {
+      "name": "nox-app",
+      "title": "nox-app",
+      "category": "other",
+      "category_label": "Outros projetos",
+      "icon": "code",
+      "description": "Aplicativo Android oficial do Project Nox para mangás, animes e light novels (fork do Yomotsu).",
+      "meta": "Kotlin",
+      "license": "Apache-2.0",
+      "license_status": "verified_other",
+      "default_branch": "main",
+      "source_url": "https://github.com/ProjectNox-org/nox-app",
+      "docs_url": "https://github.com/ProjectNox-org/nox-app#readme",
+      "specific_action": {
+        "label": "Acessar serviço",
+        "url": "https://projectnox-org.github.io/",
+        "external": true
+      },
+      "search_keywords": "kotlin"
     }
   ]
 }
