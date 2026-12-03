@@ -2,7 +2,7 @@
   "organization": "ProjectNox-org",
   "founder": "Awerkori",
   "policy_license": "GNU AGPL-3.0",
-  "updated_at": "2026-12-03T09:14:04Z",
+  "updated_at": "2026-12-03T15:14:40Z",
   "repositories": [
     {
       "name": "project-nox-app",
@@ -12,8 +12,8 @@
       "icon": "smartphone",
       "description": "Aplicativo Android gratuito e de código aberto (fase BETA) que reúne mangás, animes e light novels em um único leitor, com tradução automática, OCR, Discord Rich Presence, nuvem Telegram e personalização avançada.",
       "meta": "Para usuários · Android (BETA) · Kotlin",
-      "license": "Apache-2.0",
-      "license_status": "verified_other",
+      "license": "AGPL-3.0",
+      "license_status": "verified_agpl",
       "default_branch": "main",
       "source_url": "https://github.com/ProjectNox-org/project-nox-app",
       "docs_url": "https://github.com/ProjectNox-org/project-nox-app#readme",
