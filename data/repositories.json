@@ -2,24 +2,51 @@
   "organization": "ProjectNox-org",
   "founder": "Awerkori",
   "policy_license": "GNU AGPL-3.0",
-  "updated_at": "2026-11-29T14:43:55Z",
+  "updated_at": "2026-12-03T09:14:04Z",
   "repositories": [
+    {
+      "name": "project-nox-app",
+      "title": "Project Nox App",
+      "category": "apps",
+      "category_label": "Aplicativos",
+      "icon": "smartphone",
+      "description": "Aplicativo Android gratuito e de código aberto (fase BETA) que reúne mangás, animes e light novels em um único leitor, com tradução automática, OCR, Discord Rich Presence, nuvem Telegram e personalização avançada.",
+      "meta": "Para usuários · Android (BETA) · Kotlin",
+      "license": "Apache-2.0",
+      "license_status": "verified_other",
+      "default_branch": "main",
+      "source_url": "https://github.com/ProjectNox-org/project-nox-app",
+      "docs_url": "https://github.com/ProjectNox-org/project-nox-app#readme",
+      "specific_action": {
+        "label": "Baixar aplicativo (Releases)",
+        "url": "https://github.com/ProjectNox-org/project-nox-app/releases",
+        "external": true
+      },
+      "editorial": true,
+      "search_keywords": "android apk beta leitor mangas animes novels ocr traducao mihon aniyomi yomotsu download releases kotlin",
+      "repo_id": 1476196233
+    },
     {
       "name": "project-nox-manga",
       "title": "Project Nox Manga",
       "category": "platforms",
       "category_label": "Plataformas & Web",
       "icon": "book",
-      "description": "Plataforma web de leitura de mangás com navegação contínua ou paginada e sincronização de progresso.",
-      "meta": "Para usuários · SvelteKit",
+      "description": "Plataforma web em operação para leitura e organização de mangás, manhwas, manhuas e webtoons com catálogo, leitura contínua ou paginada e sincronização de progresso.",
+      "meta": "Para usuários · SvelteKit · Web",
       "license": "AGPL-3.0",
       "license_status": "verified_agpl",
       "default_branch": "main",
       "source_url": "https://github.com/ProjectNox-org/project-nox-manga",
       "docs_url": "https://github.com/ProjectNox-org/project-nox-manga#readme",
-      "specific_action": null,
-      "status_note": "Plataforma temporariamente indisponível",
-      "search_keywords": "sveltekit cloudflare workers leitor web mangas plataforma"
+      "specific_action": {
+        "label": "Acessar plataforma",
+        "url": "https://projectnox.org/",
+        "external": true
+      },
+      "editorial": true,
+      "search_keywords": "sveltekit cloudflare workers leitor web mangas manhwas plataforma projectnox.org",
+      "repo_id": 1357727188
     },
     {
       "name": "project-nox-tracker",
@@ -27,7 +54,7 @@
       "category": "platforms",
       "category_label": "Plataformas & Web",
       "icon": "activity",
-      "description": "Painel público para acompanhar solicitações, problemas e melhorias das extensões do Project Nox.",
+      "description": "Painel público para acompanhar solicitações, correções e melhorias das extensões de mangá, anime e novel do Project Nox.",
       "meta": "Para usuários · Painel ao vivo",
       "license": "AGPL-3.0",
       "license_status": "verified_agpl",
@@ -39,7 +66,31 @@
         "url": "https://projectnox-org.github.io/project-nox-tracker/",
         "external": false
       },
-      "search_keywords": "tracker painel status pedidos solicitacoes extensoes"
+      "editorial": true,
+      "search_keywords": "tracker painel status pedidos solicitacoes extensoes mangas animes novels",
+      "repo_id": 1357206126
+    },
+    {
+      "name": "manga-extensoes",
+      "title": "Catálogo de Extensões de Mangá",
+      "category": "extensions",
+      "category_label": "Extensões",
+      "icon": "package",
+      "description": "Catálogo oficial de distribuição gratuita das extensões de mangá para uso no Project Nox App, Mihon e forks.",
+      "meta": "Distribuição de extensões · Mihon",
+      "license": "AGPL-3.0",
+      "license_status": "verified_agpl",
+      "default_branch": "repo",
+      "source_url": "https://github.com/ProjectNox-org/manga-extensoes",
+      "docs_url": "https://github.com/ProjectNox-org/manga-extensoes#readme",
+      "specific_action": {
+        "label": "Instalar extensões",
+        "url": "extensoes/#mihon",
+        "external": false
+      },
+      "editorial": true,
+      "search_keywords": "catalogo distribuicao mihon index.pb index.json apk manga project nox app",
+      "repo_id": 1334432275
     },
     {
       "name": "manga-fonte-extensoes",
@@ -55,43 +106,9 @@
       "source_url": "https://github.com/ProjectNox-org/manga-fonte-extensoes",
       "docs_url": "https://github.com/ProjectNox-org/manga-fonte-extensoes#readme",
       "specific_action": null,
-      "search_keywords": "kotlin gradle mihon codigo fonte compilacao manga"
-    },
-    {
-      "name": "manga-extensoes",
-      "title": "Catálogo de Extensões de Mangá",
-      "category": "extensions",
-      "category_label": "Extensões",
-      "icon": "package",
-      "description": "Catálogo oficial de distribuição gratuita das extensões de mangá para uso no Mihon e forks.",
-      "meta": "Distribuição de extensões · Mihon",
-      "license": "AGPL-3.0",
-      "license_status": "verified_agpl",
-      "default_branch": "repo",
-      "source_url": "https://github.com/ProjectNox-org/manga-extensoes",
-      "docs_url": "https://github.com/ProjectNox-org/manga-extensoes#readme",
-      "specific_action": {
-        "label": "Instalar extensões",
-        "url": "extensoes/#mihon",
-        "external": false
-      },
-      "search_keywords": "catalogo distribuicao mihon index.pb index.json apk manga"
-    },
-    {
-      "name": "anime-fonte-extensoes",
-      "title": "Fontes de Extensões de Anime",
-      "category": "extensions",
-      "category_label": "Extensões",
-      "icon": "code",
-      "description": "Repositório utilizado para desenvolver, corrigir e compilar as extensões de anime para Aniyomi e forks.",
-      "meta": "Para desenvolvedores · Kotlin",
-      "license": "AGPL-3.0",
-      "license_status": "verified_agpl",
-      "default_branch": "main",
-      "source_url": "https://github.com/ProjectNox-org/anime-fonte-extensoes",
-      "docs_url": "https://github.com/ProjectNox-org/anime-fonte-extensoes#readme",
-      "specific_action": null,
-      "search_keywords": "kotlin gradle aniyomi codigo fonte extractors anime"
+      "editorial": true,
+      "search_keywords": "kotlin gradle mihon codigo fonte compilacao manga",
+      "repo_id": 1334432520
     },
     {
       "name": "anime-extensoes",
@@ -99,7 +116,7 @@
       "category": "extensions",
       "category_label": "Extensões",
       "icon": "package",
-      "description": "Catálogo oficial de distribuição gratuita das extensões de anime para uso no Aniyomi e forks.",
+      "description": "Catálogo oficial de distribuição gratuita das extensões de anime para uso no Project Nox App, Aniyomi, Anikku e forks.",
       "meta": "Distribuição de extensões · Aniyomi",
       "license": "AGPL-3.0",
       "license_status": "verified_agpl",
@@ -111,7 +128,67 @@
         "url": "extensoes/#aniyomi",
         "external": false
       },
-      "search_keywords": "catalogo distribuicao aniyomi index.pb index.json apk anime"
+      "editorial": true,
+      "search_keywords": "catalogo distribuicao aniyomi anikku index.pb index.json apk anime project nox app",
+      "repo_id": 1339096475
+    },
+    {
+      "name": "anime-fonte-extensoes",
+      "title": "Fontes de Extensões de Anime",
+      "category": "extensions",
+      "category_label": "Extensões",
+      "icon": "code",
+      "description": "Repositório utilizado para desenvolver, corrigir e compilar as extensões de anime para Aniyomi, Anikku e forks.",
+      "meta": "Para desenvolvedores · Kotlin",
+      "license": "AGPL-3.0",
+      "license_status": "verified_agpl",
+      "default_branch": "main",
+      "source_url": "https://github.com/ProjectNox-org/anime-fonte-extensoes",
+      "docs_url": "https://github.com/ProjectNox-org/anime-fonte-extensoes#readme",
+      "specific_action": null,
+      "editorial": true,
+      "search_keywords": "kotlin gradle aniyomi codigo fonte extractors anime",
+      "repo_id": 1339096500
+    },
+    {
+      "name": "novel-extensoes",
+      "title": "Catálogo de Extensões de Novel",
+      "category": "extensions",
+      "category_label": "Extensões",
+      "icon": "package",
+      "description": "Catálogo oficial e gratuito de plugins de light novels do Project Nox para uso no Project Nox App, LNReader e clientes compatíveis.",
+      "meta": "Distribuição de extensões · LNReader",
+      "license": "AGPL-3.0",
+      "license_status": "verified_agpl",
+      "default_branch": "repo",
+      "source_url": "https://github.com/ProjectNox-org/novel-extensoes",
+      "docs_url": "https://github.com/ProjectNox-org/novel-extensoes#readme",
+      "specific_action": {
+        "label": "Instalar extensões",
+        "url": "extensoes/#lnreader",
+        "external": false
+      },
+      "editorial": true,
+      "search_keywords": "catalogo distribuicao lnreader novels light novels plugins index.pb plugins.min.json javascript project nox app",
+      "repo_id": 1476136303
+    },
+    {
+      "name": "novel-fonte-extensoes",
+      "title": "Fontes de Extensões de Novel",
+      "category": "extensions",
+      "category_label": "Extensões",
+      "icon": "code",
+      "description": "Código-fonte em TypeScript, plugins e automações de compilação das extensões de novels do Project Nox para LNReader e forks.",
+      "meta": "Para desenvolvedores · TypeScript",
+      "license": "AGPL-3.0",
+      "license_status": "verified_agpl",
+      "default_branch": "main",
+      "source_url": "https://github.com/ProjectNox-org/novel-fonte-extensoes",
+      "docs_url": "https://github.com/ProjectNox-org/novel-fonte-extensoes#readme",
+      "specific_action": null,
+      "editorial": true,
+      "search_keywords": "typescript lnreader plugins codigo fonte compilacao novels",
+      "repo_id": 1476136282
     },
     {
       "name": "project-nox-importer",
@@ -119,7 +196,7 @@
       "category": "infrastructure",
       "category_label": "Infraestrutura",
       "icon": "server",
-      "description": "Serviço autônomo responsável por automatizar a atualização e organização do acervo da plataforma web.",
+      "description": "Serviço autônomo em TypeScript responsável por coletar, validar e organizar capítulos e metadados para a plataforma web Project Nox Manga.",
       "meta": "Infraestrutura · TypeScript",
       "license": "AGPL-3.0",
       "license_status": "verified_agpl",
@@ -127,7 +204,9 @@
       "source_url": "https://github.com/ProjectNox-org/project-nox-importer",
       "docs_url": "https://github.com/ProjectNox-org/project-nox-importer#readme",
       "specific_action": null,
-      "search_keywords": "daemon ingestao validacao storage typescript nodejs"
+      "editorial": true,
+      "search_keywords": "daemon ingestao validacao storage typescript nodejs postgresql importer",
+      "repo_id": 1361170327
     },
     {
       "name": "nox-extension-developer",
@@ -135,15 +214,17 @@
       "category": "tools",
       "category_label": "Ferramentas & IA",
       "icon": "sparkles",
-      "description": "Ferramenta assistida por IA para auxiliar desenvolvedores na criação e manutenção de extensões.",
-      "meta": "Para desenvolvedores · Agent Skill",
+      "description": "Skill de código aberto para agentes de IA criarem, corrigirem e testarem extensões de mangá, anime e novels nos padrões Keiyoushi, Yuzono e LNReader.",
+      "meta": "Para desenvolvedores · Agent Skill · Python",
       "license": "AGPL-3.0",
       "license_status": "verified_agpl",
       "default_branch": "main",
       "source_url": "https://github.com/ProjectNox-org/nox-extension-developer",
       "docs_url": "https://github.com/ProjectNox-org/nox-extension-developer#readme",
       "specific_action": null,
-      "search_keywords": "skill ia agentes keiyoushi yuzono lnreader python"
+      "editorial": true,
+      "search_keywords": "skill ia agentes keiyoushi yuzono lnreader python mangas animes novels",
+      "repo_id": 1458363495
     },
     {
       "name": "project-nox-requests",
@@ -151,7 +232,7 @@
       "category": "community",
       "category_label": "Suporte",
       "icon": "ticket",
-      "description": "Canal público para enviar pedidos de novas extensões, relatos de falhas e mudanças de domínio.",
+      "description": "Canal oficial no GitHub para enviar pedidos de novas extensões, relatos de falhas e mudanças de domínio em mangás, animes e novels.",
       "meta": "Para usuários · GitHub Issues",
       "license": "AGPL-3.0",
       "license_status": "verified_agpl",
@@ -163,7 +244,9 @@
         "url": "https://github.com/ProjectNox-org/project-nox-requests/issues/new/choose",
         "external": true
       },
-      "search_keywords": "tickets solicitacoes issues bugs pedidos extensoes"
+      "editorial": true,
+      "search_keywords": "tickets solicitacoes issues bugs pedidos extensoes mangas animes novels",
+      "repo_id": 1357192798
     },
     {
       "name": "ProjectNox-org.github.io",
@@ -179,7 +262,9 @@
       "source_url": "https://github.com/ProjectNox-org/ProjectNox-org.github.io",
       "docs_url": "https://github.com/ProjectNox-org/ProjectNox-org.github.io#readme",
       "specific_action": null,
-      "search_keywords": "central oficial portal github pages html css js"
+      "editorial": true,
+      "search_keywords": "central oficial portal github pages html css js",
+      "repo_id": 1461074662
     },
     {
       "name": ".github",
@@ -195,67 +280,9 @@
       "source_url": "https://github.com/ProjectNox-org/.github",
       "docs_url": "https://github.com/ProjectNox-org/.github/blob/main/CONTRIBUTING.md",
       "specific_action": null,
-      "search_keywords": "organizacao identidade perfil contributing marca svg"
-    },
-    {
-      "name": "novel-extensoes",
-      "title": "novel-extensoes",
-      "category": "other",
-      "category_label": "Outros projetos",
-      "icon": "code",
-      "description": "Catálogo oficial e gratuito de plugins de novels do Project Nox para LNReader e aplicativos compatíveis.",
-      "meta": "CSS",
-      "license": "AGPL-3.0",
-      "license_status": "verified_agpl",
-      "default_branch": "repo",
-      "source_url": "https://github.com/ProjectNox-org/novel-extensoes",
-      "docs_url": "https://github.com/ProjectNox-org/novel-extensoes#readme",
-      "specific_action": {
-        "label": "Acessar serviço",
-        "url": "https://projectnox-org.github.io/",
-        "external": true
-      },
-      "search_keywords": "css"
-    },
-    {
-      "name": "novel-fonte-extensoes",
-      "title": "novel-fonte-extensoes",
-      "category": "other",
-      "category_label": "Outros projetos",
-      "icon": "code",
-      "description": "Código-fonte em TypeScript, plugins e automações de compilação de novels do Project Nox para LNReader e aplicativos compatíveis.",
-      "meta": "TypeScript",
-      "license": "AGPL-3.0",
-      "license_status": "verified_agpl",
-      "default_branch": "main",
-      "source_url": "https://github.com/ProjectNox-org/novel-fonte-extensoes",
-      "docs_url": "https://github.com/ProjectNox-org/novel-fonte-extensoes#readme",
-      "specific_action": {
-        "label": "Acessar serviço",
-        "url": "https://github.com/ProjectNox-org/novel-extensoes",
-        "external": true
-      },
-      "search_keywords": "typescript"
-    },
-    {
-      "name": "nox-app",
-      "title": "nox-app",
-      "category": "other",
-      "category_label": "Outros projetos",
-      "icon": "code",
-      "description": "Aplicativo Android oficial do Project Nox para mangás, animes e light novels (fork do Yomotsu).",
-      "meta": "Kotlin",
-      "license": "Apache-2.0",
-      "license_status": "verified_other",
-      "default_branch": "main",
-      "source_url": "https://github.com/ProjectNox-org/nox-app",
-      "docs_url": "https://github.com/ProjectNox-org/nox-app#readme",
-      "specific_action": {
-        "label": "Acessar serviço",
-        "url": "https://projectnox-org.github.io/",
-        "external": true
-      },
-      "search_keywords": "kotlin"
+      "editorial": true,
+      "search_keywords": "organizacao identidade perfil contributing marca svg",
+      "repo_id": 1460931350
     }
   ]
 }

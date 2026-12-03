@@ -24,7 +24,9 @@
       panel.hidden = panel.id !== targetId;
     });
     if (updateHash) {
-      const targetHash = btn.id === 'tab-anime' ? '#aniyomi' : '#mihon';
+      let targetHash = '#mihon';
+      if (btn.id === 'tab-anime') targetHash = '#aniyomi';
+      else if (btn.id === 'tab-novel') targetHash = '#lnreader';
       if (window.location.hash.toLowerCase() !== targetHash) {
         history.replaceState(null, '', targetHash);
       }
@@ -35,9 +37,12 @@
     if (tabButtons.length === 0) return;
     const hash = window.location.hash.toLowerCase();
     const animeTab = document.getElementById('tab-anime');
+    const novelTab = document.getElementById('tab-novel');
     const mangaTab = document.getElementById('tab-manga');
     if (hash === '#aniyomi' && animeTab) {
       activateTab(animeTab, false);
+    } else if (hash === '#lnreader' && novelTab) {
+      activateTab(novelTab, false);
     } else if (mangaTab) {
       activateTab(mangaTab, false);
     }

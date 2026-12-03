@@ -25,6 +25,7 @@ AGPL_SPDX_FAMILY = {"AGPL-3.0", "AGPL-3.0-only", "AGPL-3.0-or-later"}
 
 ICONS = {
     "book": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    "smartphone": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
     "activity": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
     "code": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
     "package": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
@@ -36,6 +37,7 @@ ICONS = {
 }
 
 CATEGORY_ORDER = [
+    ("apps", "Aplicativos"),
     ("platforms", "Plataformas & Web"),
     ("extensions", "Extensões"),
     ("infrastructure", "Infraestrutura"),
@@ -44,6 +46,9 @@ CATEGORY_ORDER = [
     ("institutional", "Institucional"),
     ("other", "Outros projetos"),
 ]
+
+ARCHIVED_STATUS_NOTE = "Repositório arquivado (somente leitura)"
+PORTAL_ROOT_URL = "https://projectnox-org.github.io"
 
 REPO_BTN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>'
 DOC_BTN_ICON = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
@@ -304,7 +309,59 @@ def render_agpl_summary(repos: list[dict], org: str = ORG) -> str:
     return f"{agpl_count} de {total} repositórios públicos verificados de {org} adotam a GNU AGPL-3.0"
 
 
-def update_index_html(repos: list[dict], index_file: Path = INDEX_FILE, org: str = ORG) -> bool:
+def _is_portal_self_url(url: str | None) -> bool:
+    if not url:
+        return False
+    return url.strip().rstrip("/").lower() == PORTAL_ROOT_URL
+
+
+def resolve_renamed_repo(
+    org: str,
+    repo: dict,
+    live: dict[str, dict],
+    live_by_id: dict[int, dict],
+    urlopen_fn: Callable = _default_urlopen,
+) -> dict | None:
+    """Resolve an active repository if it was renamed on GitHub since last sync."""
+    repo_id = repo.get("repo_id")
+    if isinstance(repo_id, int) and repo_id in live_by_id:
+        return live_by_id[repo_id]
+
+    old_name = repo.get("name")
+    if not old_name:
+        return None
+    url = f"https://api.github.com/repos/{org}/{urllib.parse.quote(old_name)}"
+    req = urllib.request.Request(url, headers=_build_headers())
+    try:
+        with urlopen_fn(req, timeout=10) as resp:
+            if getattr(resp, "status", 200) != 200:
+                return None
+            payload = json.loads(resp.read().decode("utf-8"))
+            if isinstance(payload, dict) and not payload.get("private"):
+                target_name = payload.get("name")
+                if isinstance(target_name, str) and target_name in live:
+                    return live[target_name]
+    except Exception:
+        return None
+    return None
+
+
+def _format_sync_timestamp(raw_iso: str | None) -> str:
+    if not raw_iso or not isinstance(raw_iso, str):
+        return ""
+    try:
+        dt = datetime.fromisoformat(raw_iso.replace("Z", "+00:00"))
+        return dt.astimezone(timezone.utc).strftime("%d/%m/%Y · %H:%M UTC")
+    except ValueError:
+        return raw_iso
+
+
+def update_index_html(
+    repos: list[dict],
+    index_file: Path = INDEX_FILE,
+    org: str = ORG,
+    updated_at: str | None = None,
+) -> bool:
     if not index_file.exists():
         return False
     original = index_file.read_text(encoding="utf-8")
@@ -345,6 +402,16 @@ def update_index_html(repos: list[dict], index_file: Path = INDEX_FILE, org: str
         flags=re.DOTALL,
     )
 
+    sync_label = _format_sync_timestamp(updated_at)
+    if sync_label:
+        sync_block = f"<!-- REPO_UPDATED_AT_START -->{esc(sync_label)}<!-- REPO_UPDATED_AT_END -->"
+        updated = re.sub(
+            r"<!-- REPO_UPDATED_AT_START -->.*?<!-- REPO_UPDATED_AT_END -->",
+            lambda _m: sync_block,
+            updated,
+            flags=re.DOTALL,
+        )
+
     if updated != original:
         _atomic_write(index_file, updated)
         return True
@@ -364,35 +431,83 @@ def sync_repositories(
 
     if render_only:
         repos = data.get("repositories", [])
-        html_changed = update_index_html(repos, index_file, org=org)
+        html_changed = update_index_html(
+            repos,
+            index_file,
+            org=org,
+            updated_at=data.get("updated_at"),
+        )
         return repos, html_changed
 
     live = fetch_org_repos(org=org, urlopen_fn=urlopen_fn)
     if not live:
         raise RuntimeError("Empty repository inventory returned; aborting to protect catalog")
+    live_by_id = {
+        item["id"]: item
+        for item in live.values()
+        if isinstance(item.get("id"), int)
+    }
 
     updated_repos: list[dict] = []
     known_names: set[str] = set()
     for repo in data.get("repositories", []):
-        name = repo["name"]
-        remote = live.get(name)
+        old_name = repo["name"]
+        remote = live.get(old_name)
+        renamed_from: str | None = None
         if remote is None:
-            print(f"Repositório removido ou tornado privado: {name}", file=sys.stderr)
+            candidate = resolve_renamed_repo(org, repo, live, live_by_id, urlopen_fn=urlopen_fn)
+            if candidate is not None and candidate["name"] not in known_names:
+                remote = candidate
+                renamed_from = old_name
+                print(
+                    f"Repositório renomeado detectado: {old_name} -> {candidate['name']}",
+                    file=sys.stderr,
+                )
+            else:
+                print(f"Repositório removido ou tornado privado: {old_name}", file=sys.stderr)
+                continue
+
+        name = remote["name"]
+        if name in known_names:
             continue
         known_names.add(name)
+
         lic_text, lic_status = resolve_license(remote)
-        safe_html_url = validate_url(remote.get("html_url"), allow_relative=False) or repo.get("source_url") or f"https://github.com/{org}/{name}"
+        old_source_url = repo.get("source_url") or f"https://github.com/{org}/{old_name}"
+        safe_html_url = validate_url(remote.get("html_url"), allow_relative=False) or f"https://github.com/{org}/{name}"
+
+        repo["name"] = name
+        if isinstance(remote.get("id"), int):
+            repo["repo_id"] = remote["id"]
         repo["source_url"] = safe_html_url
         repo["default_branch"] = remote.get("default_branch") or repo.get("default_branch", "main")
         repo["license"] = lic_text
         repo["license_status"] = lic_status
-        if not repo.get("description"):
-            repo["description"] = remote.get("description") or "Repositório público da organização ProjectNox-org."
+
+        if remote.get("archived"):
+            repo["archived"] = True
+            if not repo.get("status_note"):
+                repo["status_note"] = ARCHIVED_STATUS_NOTE
+        else:
+            repo.pop("archived", None)
+            if repo.get("status_note") == ARCHIVED_STATUS_NOTE:
+                repo.pop("status_note", None)
+
+        remote_desc = remote.get("description")
+        if not repo.get("editorial") and remote_desc:
+            repo["description"] = remote_desc
+        elif not repo.get("description"):
+            repo["description"] = remote_desc or "Repositório público da organização ProjectNox-org."
+
+        if renamed_from:
+            sa = repo.get("specific_action")
+            if isinstance(sa, dict) and isinstance(sa.get("url"), str) and sa["url"].startswith(old_source_url):
+                sa["url"] = safe_html_url + sa["url"][len(old_source_url):]
 
         readme_status = check_readme_exists(org, name, urlopen_fn=urlopen_fn)
         prev_docs = repo.get("docs_url")
         if readme_status == "confirmed":
-            if not prev_docs:
+            if not prev_docs or (renamed_from and prev_docs == f"{old_source_url}#readme"):
                 repo["docs_url"] = f"{safe_html_url}#readme"
         elif readme_status == "missing":
             if isinstance(prev_docs, str) and prev_docs.endswith("#readme"):
@@ -405,29 +520,35 @@ def sync_repositories(
         lic_text, lic_status = resolve_license(remote)
         safe_html_url = validate_url(remote.get("html_url"), allow_relative=False) or f"https://github.com/{org}/{name}"
         safe_homepage = validate_url(remote.get("homepage"), allow_relative=False)
+        if _is_portal_self_url(safe_homepage):
+            safe_homepage = None
         readme_status = check_readme_exists(org, name, urlopen_fn=urlopen_fn)
-        updated_repos.append(
-            {
-                "name": name,
-                "title": name,
-                "category": "other",
-                "category_label": "Outros projetos",
-                "icon": "code",
-                "description": remote.get("description") or "Repositório público da organização ProjectNox-org.",
-                "meta": remote.get("language") or remote.get("default_branch") or "Repositório público",
-                "license": lic_text,
-                "license_status": lic_status,
-                "default_branch": remote.get("default_branch") or "main",
-                "source_url": safe_html_url,
-                "docs_url": f"{safe_html_url}#readme" if readme_status == "confirmed" else None,
-                "specific_action": (
-                    {"label": "Acessar serviço", "url": safe_homepage, "external": True}
-                    if safe_homepage
-                    else None
-                ),
-                "search_keywords": (remote.get("language") or "").lower(),
-            }
-        )
+        new_entry = {
+            "name": name,
+            "title": name,
+            "category": "other",
+            "category_label": "Outros projetos",
+            "icon": "code",
+            "description": remote.get("description") or "Repositório público da organização ProjectNox-org.",
+            "meta": remote.get("language") or remote.get("default_branch") or "Repositório público",
+            "license": lic_text,
+            "license_status": lic_status,
+            "default_branch": remote.get("default_branch") or "main",
+            "source_url": safe_html_url,
+            "docs_url": f"{safe_html_url}#readme" if readme_status == "confirmed" else None,
+            "specific_action": (
+                {"label": "Acessar serviço", "url": safe_homepage, "external": True}
+                if safe_homepage
+                else None
+            ),
+            "search_keywords": (remote.get("language") or "").lower(),
+        }
+        if isinstance(remote.get("id"), int):
+            new_entry["repo_id"] = remote["id"]
+        if remote.get("archived"):
+            new_entry["archived"] = True
+            new_entry["status_note"] = ARCHIVED_STATUS_NOTE
+        updated_repos.append(new_entry)
         print(f"Novo repositório detectado: {name}", file=sys.stderr)
 
     data_changed = updated_repos != original_repos
@@ -436,7 +557,12 @@ def sync_repositories(
         data["updated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         _atomic_write(data_file, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
-    html_changed = update_index_html(updated_repos, index_file, org=org)
+    html_changed = update_index_html(
+        updated_repos,
+        index_file,
+        org=org,
+        updated_at=data.get("updated_at"),
+    )
     return updated_repos, (data_changed or html_changed)
 
 

@@ -648,6 +648,98 @@ class SyncReposTests(unittest.TestCase):
             self.assertEqual(data_file.read_text(encoding="utf-8"), before_json)
             self.assertEqual(index_file.read_text(encoding="utf-8"), before_html)
 
+    def test_rename_preserves_editorial_metadata_without_duplicates(self):
+        tmp, data_file, index_file = self._make_env(
+            [
+                {
+                    "name": "nox-app",
+                    "title": "Project Nox App",
+                    "category": "apps",
+                    "category_label": "Aplicativos",
+                    "icon": "smartphone",
+                    "description": "Descrição editorial personalizada do app.",
+                    "meta": "Para usuários · Android (BETA)",
+                    "license": "Apache-2.0",
+                    "license_status": "verified_other",
+                    "default_branch": "main",
+                    "source_url": "https://github.com/ProjectNox-org/nox-app",
+                    "docs_url": "https://github.com/ProjectNox-org/nox-app#readme",
+                    "specific_action": {
+                        "label": "Baixar aplicativo (Releases)",
+                        "url": "https://github.com/ProjectNox-org/nox-app/releases",
+                        "external": True,
+                    },
+                    "editorial": True,
+                }
+            ]
+        )
+        self.addCleanup(tmp.cleanup)
+
+        renamed_remote = {
+            "id": 999001,
+            "name": "project-nox-app",
+            "private": False,
+            "archived": False,
+            "default_branch": "main",
+            "license": {"spdx_id": "AGPL-3.0"},
+            "description": "Descrição curta do GitHub",
+            "homepage": "https://projectnox-org.github.io/",
+            "html_url": "https://github.com/ProjectNox-org/project-nox-app",
+        }
+        brand_new_repo = {
+            "id": 999002,
+            "name": "self-link-repo",
+            "private": False,
+            "archived": True,
+            "default_branch": "main",
+            "license": {"spdx_id": "AGPL-3.0"},
+            "description": "Novo repo arquivado.",
+            "language": "Python",
+            "homepage": "https://projectnox-org.github.io",
+            "html_url": "https://github.com/ProjectNox-org/self-link-repo",
+        }
+
+        def rename_urlopen(req, timeout=20):
+            url = req.full_url
+            if "/readme" in url:
+                return _FakeResp({"name": "README.md"}, status=200)
+            if url.endswith("/repos/ProjectNox-org/nox-app"):
+                return _FakeResp(renamed_remote, status=200)
+            return _FakeResp([renamed_remote, brand_new_repo])
+
+        repos, changed = sync_repos.sync_repositories(
+            data_file=data_file,
+            index_file=index_file,
+            urlopen_fn=rename_urlopen,
+        )
+        self.assertTrue(changed)
+        self.assertEqual(len(repos), 2)
+        names = [r["name"] for r in repos]
+        self.assertNotIn("nox-app", names)
+        self.assertIn("project-nox-app", names)
+        app = next(r for r in repos if r["name"] == "project-nox-app")
+        self.assertEqual(app["repo_id"], 999001)
+        self.assertEqual(app["title"], "Project Nox App")
+        self.assertEqual(app["category"], "apps")
+        self.assertEqual(app["description"], "Descrição editorial personalizada do app.")
+        self.assertEqual(app["license"], "AGPL-3.0")
+        self.assertEqual(app["license_status"], "verified_agpl")
+        self.assertEqual(app["docs_url"], "https://github.com/ProjectNox-org/project-nox-app#readme")
+        self.assertEqual(app["specific_action"]["url"], "https://github.com/ProjectNox-org/project-nox-app/releases")
+
+        archived_repo = next(r for r in repos if r["name"] == "self-link-repo")
+        self.assertIsNone(archived_repo["specific_action"])
+        self.assertTrue(archived_repo["archived"])
+        self.assertEqual(archived_repo["status_note"], sync_repos.ARCHIVED_STATUS_NOTE)
+
+        # Idempotent re-sync must produce no changes
+        _, changed_again = sync_repos.sync_repositories(
+            data_file=data_file,
+            index_file=index_file,
+            urlopen_fn=rename_urlopen,
+        )
+        self.assertFalse(changed_again)
+
 
 if __name__ == "__main__":
     unittest.main()

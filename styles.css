@@ -1233,6 +1233,12 @@ code {
   flex-shrink: 0;
 }
 
+.repo-icon.cat-apps {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+}
+
 .repo-icon.cat-platforms,
 .repo-icon.cat-institutional {
   background: rgba(245, 158, 11, 0.1);

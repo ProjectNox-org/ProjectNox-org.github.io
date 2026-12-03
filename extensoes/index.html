@@ -94,10 +94,10 @@
         <section style="padding-block: 44px 56px;" aria-labelledby="ext-title">
           <div class="container">
             <div class="section-header">
-              <span class="eyebrow">GUIA DE INSTALAÇÃO · MIHON &amp; ANIYOMI</span>
+              <span class="eyebrow">GUIA DE INSTALAÇÃO · PROJECT NOX, MIHON, ANIYOMI &amp; LNREADER</span>
               <h1 class="section-title" id="ext-title">Instale as extensões do Project Nox</h1>
               <p class="section-desc">
-                Tenha instalado no seu Android um aplicativo compatível (como <strong>Mihon</strong> para mangás ou <strong>Aniyomi</strong> para animes) e siga as instruções abaixo para adicionar gratuitamente nosso catálogo oficial de extensões.
+                Tenha instalado no seu Android um aplicativo compatível — como o <a href="https://github.com/ProjectNox-org/project-nox-app/releases" target="_blank" rel="noopener noreferrer"><strong>Project Nox App</strong></a> (mangás, animes e novels), <strong>Mihon</strong>, <strong>Aniyomi</strong> ou <strong>LNReader</strong> — e siga as instruções abaixo para adicionar gratuitamente nossos catálogos oficiais.
               </p>
             </div>
 
@@ -114,6 +114,9 @@
                 </button>
                 <button class="tab-btn" role="tab" id="tab-anime" aria-selected="false" aria-controls="panel-anime" tabindex="-1" type="button">
                   Anime (Aniyomi &amp; Forks)
+                </button>
+                <button class="tab-btn" role="tab" id="tab-novel" aria-selected="false" aria-controls="panel-novel" tabindex="-1" type="button">
+                  Novel (LNReader &amp; Project Nox)
                 </button>
               </div>
 
@@ -267,8 +270,79 @@
                 </div>
               </div>
 
+              <!-- Painel Novel (sem atributo hidden no HTML para funcionar sem JavaScript) -->
+              <div class="tab-panel" id="panel-novel" role="tabpanel" aria-labelledby="tab-novel">
+                <div class="install-grid" id="lnreader">
+                  <div class="url-list">
+                    <div class="url-item recommended">
+                      <div class="url-label-row">
+                        <span class="url-label">1. JSON oficial — LNReader e apps compatíveis (<code>.dist/plugins.min.json</code>)</span>
+                        <span class="pill green">Recomendado (LNReader)</span>
+                      </div>
+                      <p style="margin: 0 0 10px; font-size: 0.86rem; color: var(--text-secondary);">
+                        Formato exigido pelo aplicativo oficial <strong>LNReader</strong> e suportado também pelo <strong>Project Nox App</strong>.
+                      </p>
+                      <div class="copy-row">
+                        <code class="copy-code" tabindex="0">https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json</code>
+                        <button
+                          class="copy-btn"
+                          type="button"
+                          data-copy="https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.min.json"
+                        >
+                          Copiar
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="url-item">
+                      <div class="url-label-row">
+                        <span class="url-label">2. Protobuf compactado — Project Nox App (<code>index.pb</code>)</span>
+                        <span class="pill">Project Nox App</span>
+                      </div>
+                      <div class="copy-row">
+                        <code class="copy-code" tabindex="0">https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb</code>
+                        <button
+                          class="copy-btn"
+                          type="button"
+                          data-copy="https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/index.pb"
+                        >
+                          Copiar
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="url-item">
+                      <div class="url-label-row">
+                        <span class="url-label">3. Manifesto JSON completo (<code>.dist/plugins.json</code>)</span>
+                        <span class="pill">Compatibilidade</span>
+                      </div>
+                      <div class="copy-row">
+                        <code class="copy-code" tabindex="0">https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.json</code>
+                        <button
+                          class="copy-btn"
+                          type="button"
+                          data-copy="https://raw.githubusercontent.com/ProjectNox-org/novel-extensoes/repo/.dist/plugins.json"
+                        >
+                          Copiar
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="steps-box">
+                    <h2>Passo a passo no LNReader ou Project Nox App</h2>
+                    <ol class="step-list">
+                      <li>Abra o <strong>Project Nox App</strong> (ou o <strong>LNReader</strong> oficial) no seu dispositivo Android.</li>
+                      <li>No <strong>LNReader</strong>, acesse <strong>Configurações</strong> → <strong>Repositórios</strong> (ou aba <strong>Plugins</strong> → <strong>Adicionar repositório</strong>). No <strong>Project Nox App</strong>, acesse <strong>Mais</strong> → <strong>Configurações</strong> → <strong>Navegar</strong> → <strong>Loja de extensões</strong>.</li>
+                      <li>Cole <code>.dist/plugins.min.json</code> (obrigatório no LNReader oficial) ou <code>index.pb</code> (no Project Nox App).</li>
+                      <li>Confirme, atualize a lista de plugins e instale somente as fontes desejadas.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
               <div class="callout">
-                <strong>Nota técnica sobre compatibilidade:</strong> os links automáticos <code>tachiyomi://</code> e <code>aniyomi://</code> utilizam <code>index.min.json</code> para compatibilidade com a especificação de deep-link dos aplicativos Android. Na importação manual, utilize preferencialmente <code>index.pb</code>; caso o aplicativo não aceite esse formato, utilize <code>index.min.json</code> como alternativa.
+                <strong>Nota técnica sobre compatibilidade:</strong> os links automáticos <code>tachiyomi://</code> e <code>aniyomi://</code> utilizam <code>index.min.json</code> para compatibilidade com a especificação de deep-link dos aplicativos Android. Para <strong>Novels</strong>, o catálogo <code>novel-extensoes</code> utiliza esquema Protobuf próprio (<code>projectnox.novels.catalog.v1</code> em <code>index.pb</code>) ou JSON (<code>.dist/plugins.min.json</code>), incompatível com Mihon/Aniyomi padrão.
               </div>
             </div>
           </div>
@@ -334,6 +408,22 @@
                     rel="noopener noreferrer"
                   >
                     Código-fonte Anime
+                  </a>
+                  <a
+                    class="button secondary sm"
+                    href="https://github.com/ProjectNox-org/novel-fonte-extensoes"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Código-fonte Novel
+                  </a>
+                  <a
+                    class="button secondary sm"
+                    href="https://github.com/ProjectNox-org/project-nox-app/releases"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Baixar Project Nox App
                   </a>
                 </div>
               </article>
