@@ -72,7 +72,7 @@ jobs:
             if [ -e "$f" ]; then cp -a "$f" _site/; fi
           done
       - name: Setup Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
