@@ -70,7 +70,7 @@ jobs:
 
           function extractBumps(text) {
             const bumps = [];
-            const re = /\bBumps?\s+\[?([^\]\s]+)(?:\]\([^)]+\))?\s+from\s+`?([^\s`]+)`?\s+to\s+`?([^\s`]+)`?/gi;
+            const re = /\b(?:Bumps?|Updates?)\s+\[?([^\]\s`]+)(?:\]\([^)]+\))?`?\s+from\s+`?([^\s`]+)`?\s+to\s+`?([^\s`]+)`?/gi;
             let m;
             while ((m = re.exec(text)) !== null) {
               bumps.push({
