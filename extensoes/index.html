@@ -86,6 +86,16 @@
               </svg>
               <span class="community-btn-text">Discord</span>
             </a>
+            <a
+              class="header-community-btn livepix-btn"
+              href="https://livepix.gg/projectnox"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Apoiar o Project Nox via Pix"
+              title="Apoiar o Project Nox via Pix"
+            >
+              <span class="community-btn-text">♡ Apoiar</span>
+            </a>
           </div>
         </div>
       </header>
@@ -446,12 +456,32 @@
             <a href="../">Central Oficial</a>
             <a href="https://projectnox-org.github.io/project-nox-tracker/">Tracker de Extensões</a>
             <a href="https://github.com/ProjectNox-org" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://livepix.gg/projectnox" target="_blank" rel="noopener noreferrer">Apoiar</a>
             <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false">
               Pausar animações
             </button>
           </nav>
         </div>
       </footer>
+    </div>
+
+    <div class="donation-prompt-card" id="nox-donation-prompt" role="complementary" aria-label="Apoiar o Project Nox" hidden>
+      <div class="donation-top-accent" aria-hidden="true"></div>
+      <div class="donation-header">
+        <div class="donation-brand-row">
+          <img src="../assets/brand/nox-emblem.webp?v=8.1.0" alt="" width="24" height="24" class="donation-brand-mark" />
+          <span class="donation-kicker">APOIE O PROJECT NOX</span>
+        </div>
+        <button type="button" class="donation-close-btn" data-nox-donation-close aria-label="Fechar aviso de apoio">×</button>
+      </div>
+      <div class="donation-body">
+        <h2 class="donation-title">O Project Nox vive com o apoio da comunidade</h2>
+        <p class="donation-desc">Cada contribuição ajuda a manter todo o ecossistema Project Nox ativo, gratuito e sem anúncios — custeando infraestrutura e ferramentas (VPS, Discloud, domínios e serviços) e apoiando a equipe, colaboradores e o pessoal da scan.</p>
+      </div>
+      <div class="donation-actions">
+        <a href="https://livepix.gg/projectnox" target="_blank" rel="noopener noreferrer" class="donation-cta-btn" data-nox-donation-cta>♡ Apoiar via Pix ↗</a>
+        <button type="button" class="donation-dismiss-btn" data-nox-donation-dismiss>Agora não</button>
+      </div>
     </div>
 
     <script src="../particles.js?v=1.0.0" defer></script>
