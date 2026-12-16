@@ -1685,6 +1685,7 @@ code {
   color: var(--text-secondary);
   font-size: 0.92rem;
   margin-top: 20px;
+  overflow-wrap: anywhere;
 }
 
 .callout strong {
@@ -2184,12 +2185,27 @@ html:not(.js) .directory-controls {
 }
 
 @media (max-width: 480px) {
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-mark img {
+    width: 26px;
+    height: 26px;
+  }
+
   .header-community-group {
     gap: 6px;
   }
 
   .header-community-btn:not(.livepix-btn) {
-    width: 42px;
+    width: 40px;
+    min-width: 40px;
     padding: 0;
   }
 
@@ -2199,12 +2215,18 @@ html:not(.js) .directory-controls {
 
   .header-community-btn.livepix-btn {
     width: auto;
-    padding: 0 10px;
+    padding: 0 8px;
     font-size: 0.76rem;
   }
 
   .header-community-btn.livepix-btn .community-btn-text {
     display: inline;
+  }
+}
+
+@media (max-width: 345px) {
+  .brand-title-row {
+    display: none;
   }
 }
 
