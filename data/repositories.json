@@ -2,7 +2,7 @@
   "organization": "ProjectNox-org",
   "founder": "Awerkori",
   "policy_license": "GNU AGPL-3.0",
-  "updated_at": "2026-12-03T15:14:40Z",
+  "updated_at": "2026-12-18T05:04:29Z",
   "repositories": [
     {
       "name": "project-nox-app",
@@ -25,28 +25,6 @@
       "editorial": true,
       "search_keywords": "android apk beta leitor mangas animes novels ocr traducao mihon aniyomi yomotsu download releases kotlin",
       "repo_id": 1476196233
-    },
-    {
-      "name": "project-nox-manga",
-      "title": "Project Nox Manga",
-      "category": "platforms",
-      "category_label": "Plataformas & Web",
-      "icon": "book",
-      "description": "Plataforma web em operação para leitura e organização de mangás, manhwas, manhuas e webtoons com catálogo, leitura contínua ou paginada e sincronização de progresso.",
-      "meta": "Para usuários · SvelteKit · Web",
-      "license": "AGPL-3.0",
-      "license_status": "verified_agpl",
-      "default_branch": "main",
-      "source_url": "https://github.com/ProjectNox-org/project-nox-manga",
-      "docs_url": "https://github.com/ProjectNox-org/project-nox-manga#readme",
-      "specific_action": {
-        "label": "Acessar plataforma",
-        "url": "https://projectnox.org/",
-        "external": true
-      },
-      "editorial": true,
-      "search_keywords": "sveltekit cloudflare workers leitor web mangas manhwas plataforma projectnox.org",
-      "repo_id": 1357727188
     },
     {
       "name": "project-nox-tracker",
@@ -189,24 +167,6 @@
       "editorial": true,
       "search_keywords": "typescript lnreader plugins codigo fonte compilacao novels",
       "repo_id": 1476136282
-    },
-    {
-      "name": "project-nox-importer",
-      "title": "Project Nox Importer",
-      "category": "infrastructure",
-      "category_label": "Infraestrutura",
-      "icon": "server",
-      "description": "Serviço autônomo em TypeScript responsável por coletar, validar e organizar capítulos e metadados para a plataforma web Project Nox Manga.",
-      "meta": "Infraestrutura · TypeScript",
-      "license": "AGPL-3.0",
-      "license_status": "verified_agpl",
-      "default_branch": "main",
-      "source_url": "https://github.com/ProjectNox-org/project-nox-importer",
-      "docs_url": "https://github.com/ProjectNox-org/project-nox-importer#readme",
-      "specific_action": null,
-      "editorial": true,
-      "search_keywords": "daemon ingestao validacao storage typescript nodejs postgresql importer",
-      "repo_id": 1361170327
     },
     {
       "name": "nox-extension-developer",
