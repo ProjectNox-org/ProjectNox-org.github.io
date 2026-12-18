@@ -17,7 +17,6 @@
 </p>
 
 > [!IMPORTANT]
-> [**Acessar a Central Oficial do Project Nox**](https://projectnox-org.github.io/)
 >
 > Este repositório hospeda o código-fonte do portal público. Para explorar os projetos, instalar extensões, buscar ajuda ou acessar nossos canais oficiais, utilize o site acima.
 
@@ -25,39 +24,30 @@
 
 O **Project Nox** é uma iniciativa independente dedicada ao desenvolvimento de software livre e soluções tecnológicas abertas. Mantemos plataformas web, ferramentas para desenvolvedores, automações e recursos comunitários que podem ser utilizados, estudados e aprimorados por qualquer pessoa, respeitando as licenças aplicáveis.
 
-Embora diversos membros conheçam o projeto pelas extensões gratuitas para mangás, animes e novels, a organização abrange outras frentes tecnológicas e projetos independentes — como o aplicativo unificado para Android [`project-nox-app`](https://github.com/ProjectNox-org/project-nox-app) (em fase **BETA**) e a plataforma web [`project-nox-manga`](https://github.com/ProjectNox-org/project-nox-manga). Esta **Central Oficial** funciona como ponto de apresentação institucional e diretório unificado do ecossistema.
+Embora diversos membros conheçam o projeto pelas extensões gratuitas para mangás, animes e novels, a organização abrange outras frentes tecnológicas e projetos independentes — como o aplicativo unificado para Android [`project-nox-app`](https://github.com/ProjectNox-org/project-nox-app) (em fase **BETA**). Esta **Central Oficial** funciona como ponto de apresentação institucional e diretório unificado do ecossistema.
 
 ## Encontre o que você procura
 
-- **Portal e diretório de projetos:** navegue pela [Central Oficial](https://projectnox-org.github.io/) ou vá direto ao [Diretório de Projetos](https://projectnox-org.github.io/#repositorios) com busca e filtros por categoria.
 - **Baixar o aplicativo Android (BETA):** obtenha o APK oficial na página de [Releases do Project Nox App](https://github.com/ProjectNox-org/project-nox-app/releases).
-- **Acessar a plataforma web de mangás:** leia diretamente pelo navegador em [projectnox.org](https://projectnox.org/).
-- **Instalar extensões gratuitas:** siga o passo a passo no [Guia Oficial de Extensões](https://projectnox-org.github.io/extensoes/) para configurar Project Nox App, Mihon, Aniyomi, LNReader e aplicativos compatíveis.
 - **Abrir uma solicitação:** peça novas extensões, reporte problemas, envie sugestões ou informe mudanças de domínio pela [Central de Pedidos](https://github.com/ProjectNox-org/project-nox-requests/issues/new/choose) (requer conta gratuita no GitHub).
-- **Acompanhar pedidos e correções:** consulte solicitações abertas e encerradas no [Tracker de Extensões](https://projectnox-org.github.io/project-nox-tracker/).
 - **Explorar repositórios no GitHub:** acesse todos os projetos públicos na organização [`ProjectNox-org`](https://github.com/ProjectNox-org).
-- **Pedir ajuda e conversar:** participe da comunidade pelo [Discord oficial](https://discord.com/invite/qNAMYUEmGj) ou pelo [Fluxer oficial](https://web.canary.fluxer.app/invite/q456UCVt).
 
 ## Projetos e soluções
 
 A organização reúne iniciativas em seis frentes principais:
 
 - **Aplicativos:** leitor unificado para Android em fase BETA ([`project-nox-app`](https://github.com/ProjectNox-org/project-nox-app)) reunindo mangás, animes e light novels, com tradução automática, OCR, Discord Rich Presence e integração com Telegram.
-- **Plataformas e web:** plataforma web de leitura em operação ([`project-nox-manga`](https://github.com/ProjectNox-org/project-nox-manga) · [projectnox.org](https://projectnox.org/)) e painel público de demandas ([Tracker de Extensões](https://projectnox-org.github.io/project-nox-tracker/)).
-- **Extensões gratuitas:** catálogos de distribuição e código-fonte de extensões para mangás, animes e novels, detalhados no [Guia Oficial de Extensões](https://projectnox-org.github.io/extensoes/).
+- **Extensões gratuitas:** catálogos de distribuição e código-fonte de extensões para mangás, animes e novels.
 - **Ferramentas para desenvolvedores:** utilitários e skills voltados à criação e manutenção de extensões (`nox-extension-developer`).
-- **Automação e infraestrutura:** serviços e scripts responsáveis por ingerir acervos (`project-nox-importer`), sincronizar metadados e manter os catálogos atualizados.
+- **Automação e infraestrutura:** serviços e scripts responsáveis por ingerir acervos, sincronizar metadados e manter os catálogos atualizados.
 - **Comunidade e identidade:** canal oficial de solicitações, documentação institucional e ativos de marca.
 
-Como o catálogo evolui continuamente, utilize o [Diretório Oficial de Projetos](https://projectnox-org.github.io/#repositorios) na Central para consultar a lista sempre atualizada, com licenças, links de código-fonte e documentação individual.
 
 ## Comunidade e solicitações
 
 Cada canal do Project Nox tem uma finalidade específica:
 
-- **Discord e Fluxer ([Discord](https://discord.com/invite/qNAMYUEmGj) · [Fluxer](https://web.canary.fluxer.app/invite/q456UCVt)):** espaços para tirar dúvidas, trocar ideias e acompanhar avisos da comunidade, sem necessidade de conta no GitHub.
 - **Central de Pedidos ([`project-nox-requests`](https://github.com/ProjectNox-org/project-nox-requests)):** repositório oficial para **abrir novas solicitações**, reportar falhas ou informar mudanças de domínio. Exige uma conta gratuita no GitHub e é analisado conforme a disponibilidade dos mantenedores.
-- **Tracker ([projectnox-org.github.io/project-nox-tracker](https://projectnox-org.github.io/project-nox-tracker/)):** painel público para **consultar e acompanhar** o andamento dos pedidos já registrados — ele não instala extensões nos aplicativos e não exige conta para visualização (apenas para abrir tickets ou votar com `👍` no GitHub).
 
 ## Código aberto e contribuição
 
