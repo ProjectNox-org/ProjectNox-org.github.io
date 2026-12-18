@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://projectnox-org.github.io/sitemap.xml
