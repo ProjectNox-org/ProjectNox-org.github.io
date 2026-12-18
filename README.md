@@ -8,14 +8,6 @@
   Iniciativa independente de tecnologia e código aberto — plataformas digitais, ferramentas e soluções para a comunidade.
 </p>
 
-<p align="center">
-  <a href="https://livepix.gg/projectnox" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/%E2%99%A1%20Apoiar%20o%20Project%20Nox-6D28D9?style=for-the-badge" alt="♡ Apoiar o Project Nox">
-  </a>
-  <br>
-  <sub>O Project Nox é mantido com o apoio da comunidade. Sua contribuição ajuda a custear nossa infraestrutura, apoiar a equipe e os colaboradores, e manter todo o ecossistema ativo, gratuito e sem anúncios.</sub>
-</p>
-
 > [!IMPORTANT]
 >
 > Este repositório hospeda o código-fonte do portal público. Para explorar os projetos, instalar extensões, buscar ajuda ou acessar nossos canais oficiais, utilize o site acima.
@@ -41,7 +33,6 @@ A organização reúne iniciativas em seis frentes principais:
 - **Ferramentas para desenvolvedores:** utilitários e skills voltados à criação e manutenção de extensões (`nox-extension-developer`).
 - **Automação e infraestrutura:** serviços e scripts responsáveis por ingerir acervos, sincronizar metadados e manter os catálogos atualizados.
 - **Comunidade e identidade:** canal oficial de solicitações, documentação institucional e ativos de marca.
-
 
 ## Comunidade e solicitações
 
