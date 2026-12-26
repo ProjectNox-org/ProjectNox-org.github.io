@@ -16,11 +16,11 @@
 
 O **Project Nox** é uma iniciativa independente dedicada ao desenvolvimento de software livre e soluções tecnológicas abertas. Mantemos plataformas web, ferramentas para desenvolvedores, automações e recursos comunitários que podem ser utilizados, estudados e aprimorados por qualquer pessoa, respeitando as licenças aplicáveis.
 
-Embora diversos membros conheçam o projeto pelas extensões gratuitas para mangás, animes e novels, a organização abrange outras frentes tecnológicas e projetos independentes — como o aplicativo unificado para Android [`project-nox-app`](https://github.com/ProjectNox-org/project-nox-app) (em fase **BETA**). Esta **Central Oficial** funciona como ponto de apresentação institucional e diretório unificado do ecossistema.
+Embora diversos membros conheçam o projeto pelas extensões gratuitas para mangás, animes e novels, a organização abrange outras frentes tecnológicas e projetos independentes — como o aplicativo unificado para Android [`project-nox-app`](https://github.com/ProjectNox-org/project-nox-app). Esta **Central Oficial** funciona como ponto de apresentação institucional e diretório unificado do ecossistema.
 
 ## Encontre o que você procura
 
-- **Baixar o aplicativo Android (BETA):** obtenha o APK oficial na página de [Releases do Project Nox App](https://github.com/ProjectNox-org/project-nox-app/releases).
+- **Baixar o aplicativo Android:** obtenha o APK oficial na página de [Releases do Project Nox App](https://github.com/ProjectNox-org/project-nox-app/releases).
 - **Abrir uma solicitação:** peça novas extensões, reporte problemas, envie sugestões ou informe mudanças de domínio pela [Central de Pedidos](https://github.com/ProjectNox-org/project-nox-requests/issues/new/choose) (requer conta gratuita no GitHub).
 - **Explorar repositórios no GitHub:** acesse todos os projetos públicos na organização [`ProjectNox-org`](https://github.com/ProjectNox-org).
 
@@ -28,7 +28,7 @@ Embora diversos membros conheçam o projeto pelas extensões gratuitas para mang
 
 A organização reúne iniciativas em seis frentes principais:
 
-- **Aplicativos:** leitor unificado para Android em fase BETA ([`project-nox-app`](https://github.com/ProjectNox-org/project-nox-app)) reunindo mangás, animes e light novels, com tradução automática, OCR, Rich Presence e integração com Telegram.
+- **Aplicativos:** leitor unificado para Android ([`project-nox-app`](https://github.com/ProjectNox-org/project-nox-app)) reunindo mangás, animes e light novels, com tradução automática, OCR, Rich Presence e integração com Telegram.
 - **Extensões gratuitas:** catálogos de distribuição e código-fonte de extensões para mangás, animes e novels.
 - **Ferramentas para desenvolvedores:** utilitários e skills voltados à criação e manutenção de extensões (`nox-extension-developer`).
 - **Automação e infraestrutura:** serviços e scripts responsáveis por ingerir acervos, sincronizar metadados e manter os catálogos atualizados.
